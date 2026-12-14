@@ -42,16 +42,12 @@ ET.register_namespace("", NS)
 
 
 def _ns(tag: str) -> str:
-    """Return namespaced tag.
-
-"""
+    """Return namespaced tag."""
     return f"{{{NS}}}{tag}"
 
 
 def run_blender(src: FsPath, steps: int) -> ET.ElementTree:
-    """Invoke icon_blender.main() and return parsed ElementTree of result.
-
-"""
+    """Invoke icon_blender.main() and return parsed ElementTree of result."""
     with tempfile.NamedTemporaryFile("w+", suffix=".svg", delete=False) as tmp:
         tmp_path = FsPath(tmp.name)
     args = [
@@ -71,9 +67,7 @@ def run_blender(src: FsPath, steps: int) -> ET.ElementTree:
 
 
 def duplicate_gradient(elem: ET.Element, suffix: str) -> ET.Element:
-    """Return a *copy* of `elem` with its id suffixed.
-
-"""
+    """Return a *copy* of `elem` with its id suffixed."""
     new_elem = ET.fromstring(ET.tostring(elem, encoding="unicode"))
     gid = new_elem.get("id", "")
     new_elem.set("id", f"{gid}-{suffix}")
@@ -164,9 +158,7 @@ def post_process(tree: ET.ElementTree, payload_svg: FsPath | None) -> ET.Element
     dark_grp.extend([outer_use_dark, bevel_use_dark, small_use_dark])
 
     # 4. payload_svg group -------------------------------------------------------
-    payload_svg_grp = ET.Element(
-        _ns("g"), id="payload_svg", attrib={"clip-path": "url(#innerClip)"}
-    )
+    payload_svg_grp = ET.Element(_ns("g"), id="payload_svg", attrib={"clip-path": "url(#innerClip)"})
 
     # Insert payload_svg artwork if provided
     if payload_svg and payload_svg.exists():

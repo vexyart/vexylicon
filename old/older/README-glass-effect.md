@@ -5,14 +5,16 @@ This project has been transformed from a **mask-based icon system** into a **gla
 ## What Changed
 
 ### 1. `best_base.svg` Transformation
+
 - **Removed**: Solid gray background rectangle
 - **Modified gradients**: All gradients now use white with transparency instead of solid colors
   - `gradient1` (outer rim): White with opacity 0.4 → 0.1 (bright edges)
-  - `gradient2` (corner glint): Enhanced white highlight (opacity 0.6 → 0)  
+  - `gradient2` (corner glint): Enhanced white highlight (opacity 0.6 → 0)
   - `gradient3` (inner area): Very subtle white tint (opacity 0.02 → 0.01)
 - **Added**: `mix-blend-mode="screen"` for additive lightening effect
 
 ### 2. `icon_blender.py` Enhancement
+
 - **New `--glass_mode` flag**: Enables glass effect generation
 - **Reversed opacity logic**: In glass mode, edges are brighter than center
 - **White fills**: Uses pure white instead of gradients for bevel steps
@@ -21,6 +23,7 @@ This project has been transformed from a **mask-based icon system** into a **gla
 ## Usage
 
 ### Generate Glass Effect
+
 ```bash
 # Create glass overlay SVG
 python icon_blender.py \
@@ -31,6 +34,7 @@ python icon_blender.py \
 ```
 
 ### Generate Normal Effect (for comparison)
+
 ```bash
 # Create traditional mask version
 python icon_blender.py \
@@ -40,6 +44,7 @@ python icon_blender.py \
 ```
 
 ### Test the Glass Effect
+
 Open `glass_test.html` in a browser to see the glass effect overlaid on various backgrounds.
 
 ## Visual Principles
@@ -47,9 +52,9 @@ Open `glass_test.html` in a browser to see the glass effect overlaid on various 
 The glass effect simulates real glass behavior:
 
 1. **Transparency**: Center area is mostly transparent, letting background show through
-2. **Edge refraction**: Bright white edges simulate light bending at glass boundaries  
-3. **Additive lightening**: Uses `screen` blend mode to brighten backgrounds rather than darken them
-4. **Graduated opacity**: Smooth transition from bright edges to transparent center
+1. **Edge refraction**: Bright white edges simulate light bending at glass boundaries
+1. **Additive lightening**: Uses `screen` blend mode to brighten backgrounds rather than darken them
+1. **Graduated opacity**: Smooth transition from bright edges to transparent center
 
 ## Key Features
 
@@ -68,14 +73,14 @@ The glass effect simulates real glass behavior:
 
 ## Comparison: Mask vs Glass Effect
 
-| Aspect | Original Mask System | New Glass Effect |
-|--------|---------------------|------------------|
-| Purpose | Container for content | Overlay for lightening |
-| Background | Solid, opaque | Transparent |
-| Fill strategy | Dark gradients | White with transparency |
-| Blend mode | Normal (masking) | Screen (additive) |
-| Edge behavior | Darker at edges | Brighter at edges |
-| Use case | Icon backgrounds | Glass overlays |
+| Aspect        | Original Mask System  | New Glass Effect        |
+| ------------- | --------------------- | ----------------------- |
+| Purpose       | Container for content | Overlay for lightening  |
+| Background    | Solid, opaque         | Transparent             |
+| Fill strategy | Dark gradients        | White with transparency |
+| Blend mode    | Normal (masking)      | Screen (additive)       |
+| Edge behavior | Darker at edges       | Brighter at edges       |
+| Use case      | Icon backgrounds      | Glass overlays          |
 
 ## Files Generated
 
@@ -83,4 +88,4 @@ The glass effect simulates real glass behavior:
 - `glass_test.html` - Interactive demonstration
 - `normal_effect.svg` - Traditional version (for comparison)
 
-The transformation preserves the sophisticated edge beveling that makes the effect look realistic while fundamentally changing its purpose from masking content to creating glass overlay effects. 
+The transformation preserves the sophisticated edge beveling that makes the effect look realistic while fundamentally changing its purpose from masking content to creating glass overlay effects.

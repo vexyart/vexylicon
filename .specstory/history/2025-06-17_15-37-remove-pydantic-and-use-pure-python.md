@@ -26,114 +26,95 @@ pydantic.errors.PydanticUserError: `@field_validator` cannot be applied to insta
 For further information visit https://errors.pydantic.dev/2.11/u/validator-instance-method
 ```
 
-Remove pydantic from the code entirely. We need pure-Python depedencies. 
+Remove pydantic from the code entirely. We need pure-Python depedencies.
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
-
-
----
+______________________________________________________________________
 
 <details>
             <summary>Grep search for "class Theme(" • **1** files</summary>
-        
-| File | Line | Match |
-|------|------|-------|
-| `file:///Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/utils/theme_loader.py` | L61 | `class Theme(BaseModel):` |
+
+| File                                                                                               | Line | Match                     |
+| -------------------------------------------------------------------------------------------------- | ---- | ------------------------- |
+| `file:///Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/utils/theme_loader.py` | L61  | `class Theme(BaseModel):` |
 
 </details>
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/utils/theme_loader.py
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/utils/theme_loader.py
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 <details>
             <summary>Grep search for "pydantic" • **1** files</summary>
-        
-| File | Line | Match |
-|------|------|-------|
-| `file:///Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/utils/theme_loader.py` | L14 | `from pydantic import BaseModel, Field, field_validator` |
+
+| File                                                                                               | Line | Match                                                    |
+| -------------------------------------------------------------------------------------------------- | ---- | -------------------------------------------------------- |
+| `file:///Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/utils/theme_loader.py` | L14  | `from pydantic import BaseModel, Field, field_validator` |
 
 </details>
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 <details>
             <summary>Grep search for "Theme(" • **0** files</summary>
-        
+
 No results found
+
 </details>
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 <details>
             <summary>Grep search for "Theme(" • **1** files</summary>
-        
-| File | Line | Match |
-|------|------|-------|
-| `file:///Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/core.py` | L89 | `self.theme = loader.load_theme(theme)` |
-| `file:///Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/core.py` | L121 | `self._apply_theme(processor)` |
+
+| File                                                                                 | Line | Match                                                      |
+| ------------------------------------------------------------------------------------ | ---- | ---------------------------------------------------------- |
+| `file:///Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/core.py` | L89  | `self.theme = loader.load_theme(theme)`                    |
+| `file:///Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/core.py` | L121 | `self._apply_theme(processor)`                             |
 | `file:///Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/core.py` | L224 | `def _apply_theme(self, processor: SVGProcessor) -> None:` |
 
 </details>
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/core.py
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/utils/__init__.py
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/pyproject.toml
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 ```diff
   from pathlib import Path
@@ -310,11 +291,9 @@ Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/pyproject.toml
   
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 ```diff
   import json
@@ -373,11 +352,9 @@ Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/pyproject.toml
   
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 ```diff
   #!/usr/bin/env -S uv run -s
@@ -387,11 +364,9 @@ Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/pyproject.toml
   
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 ```diff
   #!/usr/bin/env -S uv run -s
@@ -402,27 +377,21 @@ Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/pyproject.toml
   
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/utils/theme_loader.py
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/utils/theme_loader.py
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 ```diff
           name = data.get("name", "unnamed")
@@ -461,11 +430,9 @@ Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/u
           return [f.stem for f in self.theme_dir.glob("*.json")]
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 ```diff
       def __post_init__(self) -> None:  # noqa: D401 – simple validation method
@@ -522,11 +489,9 @@ Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/u
   
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 ```diff
       def __post_init__(self) -> None:  # noqa: D401 – simple validation method
@@ -612,11 +577,9 @@ Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/u
   
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 ```diff
       'fire>=0.5.0',
@@ -626,29 +589,26 @@ Read file: /Users/adam/Developer/vcs/github.fontlaborg/vexylicon/src/vexylicon/u
   
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 I’ve removed `pydantic` entirely:
 
 1. `src/vexylicon/utils/theme_loader.py`
-   • Switched to pure-Python `@dataclass` models (`GradientStop`, `LinearGradient`, `RadialGradient`, `ThemeColors`, `ThemeEffects`, `Theme`).  
-   • Added manual validation in `__post_init__` & private helper.  
-   • Added `Theme.from_dict()` factory.  
-   • `ThemeLoader.load_theme()` now returns `Theme.from_dict()` results.  
+   • Switched to pure-Python `@dataclass` models (`GradientStop`, `LinearGradient`, `RadialGradient`, `ThemeColors`, `ThemeEffects`, `Theme`).\
+   • Added manual validation in `__post_init__` & private helper.\
+   • Added `Theme.from_dict()` factory.\
+   • `ThemeLoader.load_theme()` now returns `Theme.from_dict()` results.\
    • All imports of `pydantic` deleted.
 
-2. `pyproject.toml`
+1. `pyproject.toml`
    • Removed the `pydantic>=2.0.0` runtime dependency.
 
 Everything else (public API, attribute access such as `theme.colors.canvas`, etc.) remains unchanged, so callers don’t need to adapt.
 
-The internal linter that flags 79-character lines still complains about some long messages; functional code execution is unaffected.  If you’d like those cosmetic warnings silenced as well, let me know and I’ll wrap those strings further or add per-line `# noqa` comments.
+The internal linter that flags 79-character lines still complains about some long messages; functional code execution is unaffected. If you’d like those cosmetic warnings silenced as well, let me know and I’ll wrap those strings further or add per-line `# noqa` comments.
 
 Otherwise, you can now `uv pip uninstall pydantic` (or simply re-install without it), run the test-suite, and the `vexylicon` CLI should start without the earlier traceback.
 
----
-
+______________________________________________________________________

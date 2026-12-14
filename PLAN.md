@@ -1,37 +1,37 @@
-In short, you can add a **zero‑server, static‑site GUI** by wrapping the existing `VexyliconGenerator` in a single Python function, embedding that in a **Gradio‑Lite** block that runs in Pyodide, and shipping everything as `docs/index.html`.  The steps below show exactly what to change (new files, small patches, build/CI tweaks), how to cope with Pyodide package availability, and how to stay aligned with the project’s quality gates.  The whole plan is staged so you can ship a “minimal‑viable” demo first and then iterate toward a polished, themed experience.
+In short, you can add a **zero‑server, static‑site GUI** by wrapping the existing `VexyliconGenerator` in a single Python function, embedding that in a **Gradio‑Lite** block that runs in Pyodide, and shipping everything as `docs/index.html`. The steps below show exactly what to change (new files, small patches, build/CI tweaks), how to cope with Pyodide package availability, and how to stay aligned with the project’s quality gates. The whole plan is staged so you can ship a “minimal‑viable” demo first and then iterate toward a polished, themed experience.
 
----
+______________________________________________________________________
 
 ## 1  Current starting point — why a thin layer is enough
 
-* `VexyliconGenerator` already provides the full SVG‑generation API that the GUI needs (single entry point, pure‑Python, returns a string).&#x20;
-* A CLI exists but the GUI shouldn’t depend on Fire; the generator and the tiny `VexyliconParams` dataclass are sufficient.&#x20;
-* A “Gradio‑lite demo” task is explicitly listed in `TODO.md`, so no architectural conflict.&#x20;
+- `VexyliconGenerator` already provides the full SVG‑generation API that the GUI needs (single entry point, pure‑Python, returns a string).&#32;
+- A CLI exists but the GUI shouldn’t depend on Fire; the generator and the tiny `VexyliconParams` dataclass are sufficient.&#32;
+- A “Gradio‑lite demo” task is explicitly listed in `TODO.md`, so no architectural conflict.&#32;
 
 ## 2  Why choose **Gradio‑Lite**
 
-* Runs wholly in the browser via Pyodide, so you can host on GitHub Pages with **no server**.  (Official guide) ([gradio.app][1])
-* You embed a plain `<gradio-lite>` element and ship Python code inside it; Pyodide executes it automatically. ([gradio.app][2])
-* Pyodide already ships an `lxml` wheel, so your dependency with C‑extensions is available in‑browser. ([pyodide.org][3])
-* Pure‑Python wheels such as `svgpathtools` can be loaded with `micropip.install(...)`. ([pyodide.org][4])
-* A static HTML demo is therefore feasible, as exemplified in the official “Transformers.js + Gradio‑Lite” recipe. ([gradio.app][5])
+- Runs wholly in the browser via Pyodide, so you can host on GitHub Pages with **no server**. (Official guide) ([gradio.app][1])
+- You embed a plain `<gradio-lite>` element and ship Python code inside it; Pyodide executes it automatically. ([gradio.app][2])
+- Pyodide already ships an `lxml` wheel, so your dependency with C‑extensions is available in‑browser. ([pyodide.org][3])
+- Pure‑Python wheels such as `svgpathtools` can be loaded with `micropip.install(...)`. ([pyodide.org][4])
+- A static HTML demo is therefore feasible, as exemplified in the official “Transformers.js + Gradio‑Lite” recipe. ([gradio.app][5])
 
 ## 3  High‑level architecture
 
 | Layer                         | Responsibility                                                      | New code? |
 | ----------------------------- | ------------------------------------------------------------------- | --------- |
 | **Vexylicon Core (existing)** | Generate SVG, theme logic                                           | No        |
-| **`webui.py` (new)**          | Thin wrapper `generate_svg()` with a friendlier signature           | ✅         |
-| **Gradio script**             | Defines interface components & calls `generate_svg()`               | ✅         |
-| **`docs/index.html`**         | Loads `@gradio/lite`, pulls wheels with `micropip`, hosts interface | ✅         |
-| **CI / build tweaks**         | Copy `docs/` into distribution wheel & GitHub Pages artifact        | ✅         |
+| **`webui.py` (new)**          | Thin wrapper `generate_svg()` with a friendlier signature           | ✅        |
+| **Gradio script**             | Defines interface components & calls `generate_svg()`               | ✅        |
+| **`docs/index.html`**         | Loads `@gradio/lite`, pulls wheels with `micropip`, hosts interface | ✅        |
+| **CI / build tweaks**         | Copy `docs/` into distribution wheel & GitHub Pages artifact        | ✅        |
 
 ### Data flow
 
 1. User selects parameters & (optionally) uploads a payload SVG.
-2. Gradio‑Lite calls `generate_svg()` inside Pyodide.
-3. Function returns an **SVG string**.
-4. Gradio displays it in an `gr.HTML` component and offers a **“Download SVG”** button via `gr.File`.
+1. Gradio‑Lite calls `generate_svg()` inside Pyodide.
+1. Function returns an **SVG string**.
+1. Gradio displays it in an `gr.HTML` component and offers a **“Download SVG”** button via `gr.File`.
 
 ## 4  Step‑by‑step implementation plan
 
@@ -89,7 +89,7 @@ def generate_svg(
     return gen.generate(payload_svg=in_svg)
 ```
 
-*No new dependencies; uses existing public API.*&#x20;
+*No new dependencies; uses existing public API.*&#32;
 
 ### Phase 2 — local Gradio script (1 day)
 
@@ -119,7 +119,7 @@ if __name__ == "__main__":
     demo.launch()
 ```
 
-Run it locally (`uv run python demo.py`).  This proves the wrapper works before touching Gradio‑Lite.
+Run it locally (`uv run python demo.py`). This proves the wrapper works before touching Gradio‑Lite.
 
 ### Phase 3 — static “docs/index.html” (1–2 days)
 
@@ -168,12 +168,12 @@ demo
 
 **Key points**
 
-| Issue               | Solution                                                                                                                              |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| **Binary wheels**   | Upload your own pure‑Python wheel to GitHub Releases or JSDelivr so `micropip` can fetch it.  The code above shows a placeholder URL. |
-| **Package weights** | Defer heavy modules until the user clicks “Generate” to minimise initial load.                                                        |
-| **Worker threads**  | Gradio‑Lite already off‑loads Python to a Web Worker.  No extra config needed.                                                        |
-| **Browser storage** | If you add a theme upload later, store it in `IndexedDB` using `gr.State`.                                                            |
+| Issue               | Solution                                                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **Binary wheels**   | Upload your own pure‑Python wheel to GitHub Releases or JSDelivr so `micropip` can fetch it. The code above shows a placeholder URL. |
+| **Package weights** | Defer heavy modules until the user clicks “Generate” to minimise initial load.                                                       |
+| **Worker threads**  | Gradio‑Lite already off‑loads Python to a Web Worker. No extra config needed.                                                        |
+| **Browser storage** | If you add a theme upload later, store it in `IndexedDB` using `gr.State`.                                                           |
 
 ### Phase 4 — build & CI integration (½ day)
 
@@ -200,23 +200,23 @@ include = ["docs/**"]
 
 ### Phase 5 — polish & stretch goals (open‑ended)
 
-* **Theming control** — add a `<select>` that enumerates JSON files in `assets/themes/*.json`, loading them via `importlib.resources` in Pyodide.
-* **Dark‑mode mirror** — call `window.matchMedia("(prefers-color-scheme: dark)")` from JS, feed result into a hidden Gradio `State`.
-* **UX** — show a CSS spinning glass loader while Pyodide downloads wheels.
-* **Accessibility** — add an ARIA label to the SVG preview container.
+- **Theming control** — add a `<select>` that enumerates JSON files in `assets/themes/*.json`, loading them via `importlib.resources` in Pyodide.
+- **Dark‑mode mirror** — call `window.matchMedia("(prefers-color-scheme: dark)")` from JS, feed result into a hidden Gradio `State`.
+- **UX** — show a CSS spinning glass loader while Pyodide downloads wheels.
+- **Accessibility** — add an ARIA label to the SVG preview container.
 
----
+______________________________________________________________________
 
 ## 5  Risk checklist & mitigations
 
-| Risk                                     | Mitigation                                                                                                                                |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **Pyodide version drift** breaks imports | Pin Gradio‑Lite JS that bundles Pyodide to the same minor version you’ve smoke‑tested.  Docs show v4.47 → Pyodide 0.27. ([github.com][6]) |
-| `svgpathtools` wheel not pure            | It is pure Python on PyPI; safe.                                                                                                          |
-| LFS payload uploads exceed Pages quota   | Limit file size via `gr.File(max_size=512 000)` and document it.                                                                          |
-| FOUC when CSS loads                      | Inline critical CSS (`body` background, container sizing) in `<style>` above JS imports.                                                  |
+| Risk                                     | Mitigation                                                                                                                               |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pyodide version drift** breaks imports | Pin Gradio‑Lite JS that bundles Pyodide to the same minor version you’ve smoke‑tested. Docs show v4.47 → Pyodide 0.27. ([github.com][6]) |
+| `svgpathtools` wheel not pure            | It is pure Python on PyPI; safe.                                                                                                         |
+| LFS payload uploads exceed Pages quota   | Limit file size via `gr.File(max_size=512 000)` and document it.                                                                         |
+| FOUC when CSS loads                      | Inline critical CSS (`body` background, container sizing) in `<style>` above JS imports.                                                 |
 
----
+______________________________________________________________________
 
 ## 6  Timeline
 
@@ -229,7 +229,7 @@ include = ["docs/**"]
 | 4         | 0.5 d          | CI deploy, Playwright smoke                         |
 | **Total** | **≈ 3‑4 days** | Public, static GUI anybody can use                  |
 
----
+______________________________________________________________________
 
 ### Summary of key files to add/modify
 
@@ -242,9 +242,9 @@ pyproject.toml                # ↞ extras = ["lite"], include docs
 tests/test_lite_e2e.py        # ↞ Playwright smoke test
 ```
 
----
+______________________________________________________________________
 
-By shipping a minimal but functional Gradio‑Lite front‑end first, you meet the project’s “minimal viable next version” principle while preserving the clean, modular core.  Each later enhancement (theme uploads, dark‑mode CSS, richer controls) layers naturally on top without rewrites.
+By shipping a minimal but functional Gradio‑Lite front‑end first, you meet the project’s “minimal viable next version” principle while preserving the clean, modular core. Each later enhancement (theme uploads, dark‑mode CSS, richer controls) layers naturally on top without rewrites.
 
 [1]: https://www.gradio.app/guides/gradio-lite?utm_source=chatgpt.com "Gradio Lite"
 [2]: https://www.gradio.app/main/docs/js/lite?utm_source=chatgpt.com "Gradio lite JS Docs"

@@ -25,17 +25,18 @@ vexylicon/
 ## Core Workflow
 
 1. **Input**: `best_base.svg` (1200x1200 with dual contours) + optional payload SVG
-2. **Processing**:
+1. **Processing**:
    - Parse dual contours (outer and inner paths)
    - Generate N interpolated rings (default 24)
    - Apply opacity progression (quartic by default)
    - Add `mix-blend-mode: screen` for glass effect
    - Inject payload with clipPath masking
-3. **Output**: Glass effect SVG with optional theme variants
+1. **Output**: Glass effect SVG with optional theme variants
 
 ## Development Principles
 
 ### Code Quality
+
 - Use `uv pip`, never `pip`
 - Type hints on all public functions
 - Docstrings in NumPy style
@@ -43,6 +44,7 @@ vexylicon/
 - Black formatting, ruff linting
 
 ### SVG Processing Rules
+
 - **ALWAYS use lxml** for XML manipulation
 - **NEVER use string replacement** for SVG operations
 - Preserve namespaces and attributes
@@ -50,18 +52,21 @@ vexylicon/
 
 ### Key Implementation Details
 
-1. **Path Interpolation**: 
+1. **Path Interpolation**:
+
    - Reverse outer contour for proper alignment
    - Convert Line segments to degenerate CubicBeziers
    - Ensure segment count compatibility
 
-2. **Opacity Progression**:
+1. **Opacity Progression**:
+
    - Mode 1: Linear
    - Mode 2: Decreasing (reverse exponential)
    - Mode 3: Exponential (quadratic)
    - Mode 4: More exponential (quartic) - DEFAULT
 
-3. **Theme System** (needs completion):
+1. **Theme System** (needs completion):
+
    - Duplicate gradients with -light/-dark suffixes
    - Adjust opacity for dark variants (+20%)
    - Add CSS for prefers-color-scheme
@@ -69,15 +74,18 @@ vexylicon/
 ## Current Issues
 
 1. **Theme Implementation Incomplete**:
+
    - Gradients not properly duplicated
    - CSS for theme switching missing
    - Theme groups created but not functional
 
-2. **Payload Masking**:
+1. **Payload Masking**:
+
    - Works but needs refinement for complex SVGs
    - ViewBox handling could be improved
 
-3. **Missing Features**:
+1. **Missing Features**:
+
    - No Gradio-lite web interface yet
    - Limited test coverage
    - No progress indicators for batch mode
@@ -85,24 +93,27 @@ vexylicon/
 ## Development Workflow
 
 1. **Before Changes**:
+
    - Read existing code thoroughly
    - Check PLAN.md and TODO.md
    - Understand the dual-contour SVG format
 
-2. **Making Changes**:
+1. **Making Changes**:
+
    - Work in small, testable increments
    - Update CHANGELOG.md after each feature
    - Keep TODO.md current
 
-3. **After Changes**:
+1. **After Changes**:
+
    ```bash
    # Format and lint
    black src tests
    ruff check --fix src tests
-   
+
    # Run tests
    pytest
-   
+
    # Type check
    mypy src
    ```
@@ -110,16 +121,19 @@ vexylicon/
 ## Priority Tasks
 
 1. **Fix Theme System**:
+
    - Implement `_duplicate_gradients_for_themes()`
    - Add proper CSS with media queries
    - Test light/dark switching
 
-2. **Gradio-lite Interface**:
+1. **Gradio-lite Interface**:
+
    - Minimal dependencies (may need to vendor svgpathtools)
    - Handle Pyodide limitations
    - Focus on core features only
 
-3. **Testing**:
+1. **Testing**:
+
    - Unit tests for all path_tools functions
    - Integration tests for full pipeline
    - Snapshot tests for SVG output
@@ -138,6 +152,7 @@ Always include `# this_file: path/to/file.py` at the top of each Python file.
 ## Logging Guidelines
 
 When adding logging (pending):
+
 - Use loguru for structured logging
 - Add `--verbose` flag to CLI
 - Log at DEBUG level for development

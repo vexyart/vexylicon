@@ -5,7 +5,7 @@ with gr.Blocks(theme=gr.themes.Base()) as demo:
     gr.Markdown("### Vexylicon – glass‑morphism icons")
     payload = gr.File(label="Payload SVG (optional)", type="binary")
     steps = gr.Slider(4, 32, value=24, step=4, label="Bevel steps")
-    quality = gr.Dropdown(["low","medium","high","ultra"], label="Quality", value=None)
+    quality = gr.Dropdown(["low", "medium", "high", "ultra"], label="Quality", value=None)
     theme = gr.Dropdown(["default"], label="Theme")
     btn = gr.Button("Generate")
     out_html = gr.HTML(label="Preview")

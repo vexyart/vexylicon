@@ -2,53 +2,53 @@
 
 ## 1. Guide
 
-1. `icon-perfect.png` is the reference 1200x1200 PNG image which we want to match. We need to match the edge and corners. We also have 4 quarters:  `icon-perfect-00.png` (top left), `icon-perfect-10.png` (top right), `icon-perfect-01.png` (bottom left), `icon-perfect-11.png` (bottom right). 
+1. `icon-perfect.png` is the reference 1200x1200 PNG image which we want to match. We need to match the edge and corners. We also have 4 quarters: `icon-perfect-00.png` (top left), `icon-perfect-10.png` (top right), `icon-perfect-01.png` (bottom left), `icon-perfect-11.png` (bottom right).
 
-2. `best_base.svg` is the vector form of the icon, with the 1024x1024px bounding box centered inside 1200x1200px canvas. This is the "base" version that we process using `icon_blender.py` to produce `best_full.svg`. 
+1. `best_base.svg` is the vector form of the icon, with the 1024x1024px bounding box centered inside 1200x1200px canvas. This is the "base" version that we process using `icon_blender.py` to produce `best_full.svg`.
 
-3. To convert the "base" version into the "full" version: 
+1. To convert the "base" version into the "full" version:
 
 ```
 python icon_blender.py --input_svg best_base.svg --output_svg best_full.svg --steps 24
-``` 
+```
 
-4. To rasterize `best_full.svg` into PNG: 
+4. To rasterize `best_full.svg` into PNG:
 
 ```
 rsvg-convert -o best_full.pdf -f pdf best_full.svg;sips -s format png --resampleWidth 1200 best_full.pdf --out best_full.png;
-``` 
+```
 
-5. To split a PNG into 4 quarters: 
+5. To split a PNG into 4 quarters:
 
 ```
 ./imgquart.py best_full.png
 ```
 
-This produces: `best_full-00.png` (top left), `best_full-10.png` (top right), `best_full-01.png` (bottom left), `best_full-11.png` (bottom right). This way you can examine the quarters closer. 
+This produces: `best_full-00.png` (top left), `best_full-10.png` (top right), `best_full-01.png` (bottom left), `best_full-11.png` (bottom right). This way you can examine the quarters closer.
 
-6. To add a payload to the SVG: 
+6. To add a payload to the SVG:
 
 ```
 python ./icon_masker.py --payload payload.svg --outdir .
 ```
 
-
 ## 2. Task formulation
 
-It’s all good and nice that we have a grayscale "icon" (`best_full.svg` made from `best_base.svg` using the `icon_blender.py` tool). 
+It’s all good and nice that we have a grayscale "icon" (`best_full.svg` made from `best_base.svg` using the `icon_blender.py` tool).
 
-But actually, we want this to be a kind of vector mask, in two modes, "light" or "dark". 
+But actually, we want this to be a kind of vector mask, in two modes, "light" or "dark".
 
-I want to take an input vector graphic, and then somehow "apply" the mask to it, and the center area is replaced with the graphic, cropped by the rounded square, and the edge highlight colorization is preserved but in form of semi transparent "glass" (light or dark). 
+I want to take an input vector graphic, and then somehow "apply" the mask to it, and the center area is replaced with the graphic, cropped by the rounded square, and the edge highlight colorization is preserved but in form of semi transparent "glass" (light or dark).
 
-Look at the images like `best_full.png` to understand. Then write a detailed specification into `SPEC.md`. Describe the process exactly. 
+Look at the images like `best_full.png` to understand. Then write a detailed specification into `SPEC.md`. Describe the process exactly.
 
 ## 3. Task solution
 
 • Added `icon_masker.py` – a one-shot builder that:
-  1. Calls `icon_blender.py` to generate 24 bevel steps.  
-  2. Injects clipPath, payload slot, theme groups, and light/dark gradient copies.  
-  3. Exports `mask-light.svg` and `mask-dark.svg` (payload optional).
+
+1. Calls `icon_blender.py` to generate 24 bevel steps.
+1. Injects clipPath, payload slot, theme groups, and light/dark gradient copies.
+1. Exports `mask-light.svg` and `mask-dark.svg` (payload optional).
 
 • Fixed edge-rendering bug: kept original decorative layers visible and preserved `gradient1/2/3` IDs; dark variants are duplicated as `*-dark`.
 
@@ -59,19 +59,19 @@ Look at the images like `best_full.png` to understand. Then write a detailed spe
 Provide a deterministic, automatable pipeline that converts the _base_ SVG icon (a double-rounded square frame) into an embeddable **vector mask**. The mask can then be combined with an arbitrary foreground graphic so that:
 
 1. The foreground graphic is clipped to the inner rounded-square (“window”).
-2. A multi-step bevel around that window provides a subtle 3-D “liquid-glass” edge.
-3. The entire composition supports two visual themes – **light** and **dark** – selected by _one_ CSS class / attribute toggle.
+1. A multi-step bevel around that window provides a subtle 3-D “liquid-glass” edge.
+1. The entire composition supports two visual themes – **light** and **dark** – selected by _one_ CSS class / attribute toggle.
 
 The spec covers file structure, colour tokens, SVG element IDs, generation commands, and expected output.
 
 ## 5. Glossary
 
-| Term | Meaning |
-| --- | --- |
-| **base SVG** | `best_base.svg` – the canonical editable source, contains only 3 paths (outer, small highlight, inner) plus gradient definitions |
-| **full SVG** | Derived SVG with additional _N_ intermediary paths forming the bevel (generated by `icon_blender.py`) |
+| Term         | Meaning                                                                                                                                         |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **base SVG** | `best_base.svg` – the canonical editable source, contains only 3 paths (outer, small highlight, inner) plus gradient definitions                |
+| **full SVG** | Derived SVG with additional _N_ intermediary paths forming the bevel (generated by `icon_blender.py`)                                           |
 | **mask SVG** | Final theme-aware SVG which exposes a `<clipPath>` for user artwork and contains a light & dark `<g>` each holding the bevel + highlight layers |
-| **payload** | The foreign (user) artwork to appear inside the mask window |
+| **payload**  | The foreign (user) artwork to appear inside the mask window                                                                                     |
 
 ## 6. Directory / file layout
 
@@ -231,7 +231,7 @@ python ./icon_masker.py --payload payload.svg --outdir output4
 It produces:
 
 1. `output/mask-light.svg` – default light-theme mask with payload injected
-2. `output/mask-dark.svg` – identically-structured dark variant
+1. `output/mask-dark.svg` – identically-structured dark variant
 
 Both files embed the live payload group so you can swap the artwork later via DOM manipulation.
 
@@ -240,6 +240,6 @@ Both files embed the live payload group so you can swap the artwork later via DO
 - Support a third **glass-frosted** theme with blurred background using SVG filters.
 - Publish to NPM as `@liquid-glass/icon-mask` for straightforward web bundling.
 
----
+______________________________________________________________________
 
 _End of specification._

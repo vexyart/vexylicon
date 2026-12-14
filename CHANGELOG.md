@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
 - Relative artwork scaling (`--scale`), absolute viewport sizing (`--size`),
   and canvas-unit offsets (`--x_off`, `--y_off`) for single and batch generation.
 - Configurable batch filename suffix, including repeatable same-folder output.
@@ -17,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dark mode opacity adjustment (+20% for better visibility)
 
 ### Fixed
+
 - Return a nonzero exit status when any batch item fails.
 - Preserve complete payload SVGs, including definitions, masks, embedded images,
   root attributes and viewBox; scale imported artwork to the icon canvas.
@@ -28,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Ruff configuration already using correct `exclude` key (not `extend-exclude`)
 
 ### TODO
+
 - Adopt Loguru for structured logging
 - Improve payload masking for HTML/SVG backgrounds
 - Gradio-lite web interface for browser-based usage
@@ -39,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - 2025-01-18
 
 ### Added
+
 - Initial package structure with modern Python packaging (pyproject.toml)
 - Core `VexyliconGenerator` class for creating liquid-glass effects
 - Theme system with JSON-based theme definitions
@@ -57,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Basic test structure
 
 ### Technical Stack
+
 - **Core**: Python 3.11+
 - **SVG Processing**: lxml, svgpathtools
 - **CLI**: Fire
@@ -65,9 +70,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Assets**: importlib.resources
 
 ### Known Issues
+
 - Payload injection works but may need refinement for complex SVGs
 
 ### Migration Notes
+
 - Consolidated icon_blender.py (glass mode only) and icon_masker.py functionality
 - Removed non-glass modes from icon_blender
 - Standardized on best_base.svg as the canonical base template
@@ -76,6 +83,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.3.0] - 2025-01-17
 
 ### Added
+
 - **Blur effect support**: Added `--blur` parameter to CLI and core functionality
   - Applies Gaussian blur filters to bevel steps when `blur > 0`
   - Supports both CLI (`--blur 2.0`) and programmatic usage (`VexyliconParams(blur=2.0)`)
@@ -91,6 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Proper glass overlay positioning and z-index management
 
 ### Fixed
+
 - **Critical packaging issue**: Fixed missing source code in distribution packages
   - Removed overly restrictive `include` directive from `pyproject.toml`
   - All Python source files now properly included in tar.gz and wheel distributions
@@ -108,6 +117,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Theme colors now configurable via JSON without code duplication
 
 ### Changed
+
 - **Build system improvements**: Enhanced `cleanup.sh` with release automation
   - Added version release workflow when version identifier provided
   - Automated git tagging, committing, and PyPI publishing
@@ -118,6 +128,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Better separation of concerns between modules
 
 ### Technical Details
+
 - Restored dual-contour processing for both main shape (edgeGlow) and small shape (cornerHighlight)
 - SVG filter elements created dynamically for blur effects with proper reuse
 - Enhanced clipPath handling with unique ID generation for multiple instances
